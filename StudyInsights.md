@@ -199,3 +199,73 @@ Hydration is the process of enriching basic data with additional information, of
 .refine() is a Zod method used to implement custom validation logic. Here, it ensures that an object contains at least one field before allowing the request to proceed.
 One important point: This checks that at least one key exists, not that its value has actually changed. Also, it works as intended here because the schema fields are optional.
 ```
+### Populate "Populate in Mongoose is used to retrieve referenced documents from another collection and replace their ObjectId references with actual document data."
+
+Remember: Populate does not permanently insert user details into the Order collection. It fetches the related information when you execute the query.
+```
+1. Suppose we have two collections
+User collection
+{
+  _id: "U101",
+  name: "Utkarsh",
+  email: "utkarsh@gmail.com"
+}
+
+
+Order collection
+{
+  _id: "O101",
+  user: "U101",
+  totalAmount: 2000
+}
+
+
+Notice that the Order collection stores only the user's ID (U101), not the complete user details.
+2. Without populate()
+const order = await Order.findById("O101");
+
+
+Result:
+{
+  _id: "O101",
+  user: "U101",
+  totalAmount: 2000
+}
+
+
+You only get the user ID.
+3. With populate()
+const order = await Order.findById("O101")
+  .populate("user");
+
+
+Result:
+{
+  _id: "O101",
+  user: {
+    _id: "U101",
+    name: "Utkarsh",
+    email: "utkarsh@gmail.com"
+  },
+  totalAmount: 2000
+}
+
+
+Now you get the complete user information instead of just the ID.
+4. How does Mongoose know which collection to fetch?
+You define a reference in your schema:
+const orderSchema = new mongoose.Schema({
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User"
+  },
+  totalAmount: Number
+});
+
+
+Here:
+- ObjectId → Stores the referenced document's ID.
+- ref: "User" → Tells Mongoose which model to fetch data from.
+- .populate("user") → Fetches the referenced User documen
+
+```
