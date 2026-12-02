@@ -66,4 +66,61 @@ Solution:
 This is why just checking findOne() is not sufficient.
 
 ```
+Strict DTOs are data validation structures that define exactly which fields a client can send to an API. They reject unknown fields, validate data types and prevent unauthorized or manipulated data from entering the backend. In EcoLoom, we use Zod .strict() schemas for this purpose.
+
+
+### Snapshot – Short Notes
+```
+1. Definition
+A snapshot is an immutable copy of data captured at a particular point in time.
+
+In simple words, it preserves the original data even if the actual data changes later.
+2. Real-world example (EcoLoom)
+A customer purchases a T-shirt for ₹999.
+
+At the time of order creation, EcoLoom saves a snapshot:
+Field	Value
+Product name	Black T-shirt
+Price	₹999
+Quantity	2
+Total	₹1,998
+
+After 10 days, the seller changes the product price to ₹1,299.
+
+The old order will still show ₹999 because its snapshot preserves the original purchase details.
+3. How does it work?
+1. Customer places an order.
+2. Backend fetches current product details.
+3. Backend copies product and pricing information into the order.
+4. The snapshot is stored in the Orders collection.
+5. Later product updates do not change the historical order.
+4. What information does EcoLoom snapshot?
+- Product title and SKU.
+- Product variant and image.
+- Seller ID.
+- Unit price and quantity.
+- Discount allocation.
+- Tax rate and tax amount.
+- Line total.
+- Delivery address.
+- Applied coupon terms.
+5. Why is snapshot important?
+- Preserves original purchase details.
+- Maintains accurate invoices.
+- Supports correct refunds and returns.
+- Prevents historical order data from changing.
+- Helps maintain accurate analytics.
+6. Implementation
+MongoDB / Mongoose supports immutable fields:
+title: {
+    type: String,
+    immutable: true
+}
+
+
+This prevents normal Mongoose updates from changing that field after creation.
+7. Interview-ready answer
+A snapshot is an immutable copy of data captured at a specific point in time. In e-commerce, snapshots preserve product details, prices, taxes, discounts and delivery addresses at the time of purchase. This ensures that future changes to the original data do not affect historical orders, invoices or refunds.
+```
+
 
