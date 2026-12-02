@@ -125,4 +125,5 @@ A snapshot is an immutable copy of data captured at a specific point in time. In
 
 ON DELETE CASCADE is a referential integrity feature in relational databases that automatically deletes child records when their referenced parent record is deleted.
 
+@@unique([cartId, productId]) creates a composite unique constraint to prevent the same product from appearing multiple times in the same cart. @@index([cartId]) and @@index([productId]) create indexes to improve query performance when searching cart items by cart or product.
 
