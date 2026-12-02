@@ -131,3 +131,15 @@ ON DELETE CASCADE is a referential integrity feature in relational databases tha
 user   User    @relation(fields: [userId], references: [id], onDelete: Cascade) what this line means : This Prisma relation connects the current model to the User model. The userId field acts as a foreign key referencing User.id. The onDelete: Cascade option ensures that when a User is deleted, the associated child record is automatically deleted.
 
 ```
+```
+Enum (Enumeration) is a data type that defines a fixed set of predefined values. It restricts a field to accepting only those allowed values, improving data consistency and preventing invalid inputs. : 
+Real-world EcoLoom example
+Suppose EcoLoom has two coupons:
+Coupon	discountType	value
+SAVE20	PERCENT	20
+FLAT100	FLAT	100
+```
+
+Real-world example: When a customer opens their shopping cart, we need both cart information and the products inside it. include: { items: true } helps fetch both in one Prisma query.
+
+One important point: include fetches related records, not necessarily product details. If CartItem has a relation to Product, you can also write:
