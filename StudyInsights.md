@@ -123,4 +123,6 @@ This prevents normal Mongoose updates from changing that field after creation.
 A snapshot is an immutable copy of data captured at a specific point in time. In e-commerce, snapshots preserve product details, prices, taxes, discounts and delivery addresses at the time of purchase. This ensures that future changes to the original data do not affect historical orders, invoices or refunds.
 ```
 
+ON DELETE CASCADE is a referential integrity feature in relational databases that automatically deletes child records when their referenced parent record is deleted.
+
 
