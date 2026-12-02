@@ -127,3 +127,7 @@ ON DELETE CASCADE is a referential integrity feature in relational databases tha
 
 @@unique([cartId, productId]) creates a composite unique constraint to prevent the same product from appearing multiple times in the same cart. @@index([cartId]) and @@index([productId]) create indexes to improve query performance when searching cart items by cart or product.
 
+```JS
+user   User    @relation(fields: [userId], references: [id], onDelete: Cascade) what this line means : This Prisma relation connects the current model to the User model. The userId field acts as a foreign key referencing User.id. The onDelete: Cascade option ensures that when a User is deleted, the associated child record is automatically deleted.
+
+```
