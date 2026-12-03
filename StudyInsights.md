@@ -385,3 +385,74 @@ COMMIT	Permanently save changes
 ROLLBACK	Undo transaction changes
 Atomicity	All succeed or none succeed
 ```
+
+```
+PI testing mein -b cookies.txt ka kya meaning hai?
+Ab maan lo tum Postman ya terminal ke bajaye curl se API test kar rahe ho.
+
+Problem: Browser ki tarah curl automatically tumhare login cookies manage nahi karega, jab tak tum cookie handling configure na karo.
+
+Isliye -c aur -b use karte hain.
+
+Step 1: Login karo aur cookie save karo.
+curl -X POST http://localhost:5000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@gmail.com","password":"123456"}' \
+  -c cookies.txt
+
+
+Yahan:
+
+-c cookies.txt = Server se milne wali cookies ko file mein save karo.
+
+Step 2: Protected API call karo.
+curl http://localhost:5000/api/user/profile \
+  -b cookies.txt
+
+
+Yahan:
+
+-b cookies.txt = Cookies file se cookies read karo aur request ke saath bhejo.
+5. Complete authentication flow
+1. User Login
+
+Email + Password
+
+
+2. Backend generates JWT
+
+
+3. Token stored in HTTP-only cookie
+
+
+4. Axios sends cookie automatically
+
+withCredentials: true
+
+
+5. Backend verifies JWT
+
+req.cookies.token
+
+
+Access Granted
+
+6. Ek important baat
+Tumhare backend mein ye middleware bhi hona chahiye:
+app.use(cookieParser());
+
+
+Aur CORS mein:
+app.use(cors({
+  origin: "http://localhost:5173",
+  credentials: true,
+}));
+
+
+Final takeaway:
+
+Tumhara Axios client already correct hai because withCredentials: true cookies ko cross-origin requests mein include karne ki permission deta hai (browser cookie policies ke subject to).
+
+Lekin jab tum manually curl se API test karoge, toh login ke baad cookie save aur next request mein send karni padegi using -c cookies.txt and -b cookies.txt.
+```
+
